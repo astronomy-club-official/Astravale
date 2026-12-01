@@ -9,14 +9,12 @@
   /* ── Renderer ── */
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: false,
+    antialias: true,
     alpha: true,
     powerPreference: 'high-performance',
-    stencil: false,
-    depth: false,
   });
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.sortObjects = false;
 
@@ -36,8 +34,8 @@
   /* ══════════════════════════════════════════════════════════
      1. STAR TRAILS  (long-exposure arc segments)
      ══════════════════════════════════════════════════════════ */
-  const TRAIL_COUNT      = 950;
-  const SEGS_PER_TRAIL   = 16;   // segments per trail (points = SEGS+1)
+  const TRAIL_COUNT      = 2800;
+  const SEGS_PER_TRAIL   = 30;   // segments per trail (points = SEGS+1)
 
   const palette = [
     new THREE.Color(0xffffff),   // pure white | most common
@@ -130,7 +128,7 @@
   /* ══════════════════════════════════════════════════════════
      2. POINT STARS  (stationary pin-prick stars for depth)
      ══════════════════════════════════════════════════════════ */
-  const STAR_COUNT   = 900;
+  const STAR_COUNT   = 1800;
   const starPos      = new Float32Array(STAR_COUNT * 3);
   const starCol      = new Float32Array(STAR_COUNT * 3);
   const starSize     = new Float32Array(STAR_COUNT);
